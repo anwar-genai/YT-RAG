@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Ask YouTube</title>
+  <style>body{font-family:system-ui;margin:1rem}input,textarea{width:100%;margin:.5rem 0;padding:.5rem;border:1px solid #ccc}button{padding:.5rem 1rem;background:#007cff;color:#fff;border:none;border-radius:4px}</style>
+</head>
+<body>
+  <h3>Ask any YouTube video</h3>
+  <input id="url" placeholder="Paste YouTube URL"/>
+  <textarea id="q" rows="2" placeholder="Your question…"></textarea>
+  <button onclick="ask()">Ask</button>
+  <pre id="answer"></pre>
+
+<script>
+async function ask(){
+  const res = await fetch("http://localhost:8000/ask", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({url:url.value, question:q.value})
+  });
+  const data = await res.json();
+  answer.textContent = data.answer + "\n\nSources: " + JSON.stringify(data.sources, null, 2);
+}
+</script>
+</body>
+</html>
